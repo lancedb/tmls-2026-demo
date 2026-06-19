@@ -15,6 +15,32 @@ Hugging Face dataset, so there's nothing to configure.
 > written *in* the picture (e.g. *“what brand is the sugar?” → “domino”*). The model
 > has to read the image, not just recognize objects. Dataset: [textvqa.org](https://textvqa.org/).
 
+## Local setup
+
+The notebook itself runs on Colab with no setup. To run the `vlm/` package locally
+(rebaking, training, eval), install the dependencies one of two ways.
+
+**With [`uv`](https://docs.astral.sh/uv/) (recommended):**
+
+```bash
+# creates .venv from pyproject.toml + uv.lock
+uv sync
+# If you ran uv venv
+source .venv/bin/activate
+```
+
+**With `pip`:**
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+`requirements.txt` pins the same dependencies as `pyproject.toml` to exact versions
+matching `uv.lock`. The training/eval stack (torch, bitsandbytes) expects a CUDA GPU —
+on a CPU-only box you can still install and run the data-layer pieces.
+
 ## What the notebook does
 
 [`colab_textvqa_lance.ipynb`](./colab_textvqa_lance.ipynb) runs the
@@ -68,7 +94,8 @@ tmls-2026-demo/
 │   ├── dataloader.py               # LanceDB Permutation-API DataLoader
 │   ├── train_qwen25vl_lora.py      # QLoRA training from the columns
 │   └── eval.py                     # before/after accuracy + EDA helpers
-└── pyproject.toml
+├── pyproject.toml                  # deps + uv.lock (uv sync)
+└── requirements.txt                # same deps for pip users
 ```
 
 ## Rebake the dataset yourself (optional)
